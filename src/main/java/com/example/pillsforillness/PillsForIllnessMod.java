@@ -6,7 +6,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 
-@Mod(modid = PillsForIllnessMod.MODID, name = "Pills for Illness", version = "1.0")
+@Mod(modid = PillsForIllnessMod.MODID, name = "Pills for Illness", version = "1.4")
 public class PillsForIllnessMod {
     public static final String MODID = "pills_for_illness";
 

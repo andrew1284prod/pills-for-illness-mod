@@ -47,7 +47,7 @@ public class EventHandler {
             if (ModConfig.generalSettings.systemMode == ModConfig.SystemMode.ALWAYS_ON) {
                 data.setSystemEnabled(true);
             } else {
-                data.setSystemEnabled(WorldCreationGuiHandler.pendingSystemEnabled);
+                data.setSystemEnabled(PfiWorldData.pendingSystemEnabled);
             }
             data.setInitialized(true);
         }
@@ -324,6 +324,9 @@ public class EventHandler {
             newTimer.setTimer(oldTimer.getTimer());
             newTimer.setLastPillTime(oldTimer.getLastPillTime());
             newTimer.setPermaDead(oldTimer.isPermaDead());
+            for (int i = 0; i < 6; i++) {
+                newTimer.setMsgSent(i, oldTimer.isMsgSent(i));
+            }
         }
     }
 }

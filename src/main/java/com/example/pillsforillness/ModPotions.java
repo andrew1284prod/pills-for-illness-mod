@@ -13,7 +13,6 @@ public class ModPotions {
     public static Potion VIRUS;
 
     public static boolean allowVirusRemoval = false;
-    public static boolean allowOverdoseRemoval = false;
 
     public static void init() {
         OVERDOSE = new PotionOverdose();

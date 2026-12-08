@@ -16,8 +16,6 @@ public class PotionEventHandler {
         if (potion == ModPotions.VIRUS && !ModPotions.allowVirusRemoval) {
             event.setCanceled(true);
         }
-        if (potion == ModPotions.OVERDOSE && !ModPotions.allowOverdoseRemoval) {
-            event.setCanceled(true);
-        }
+        // Overdose is temporary: let it expire or be cleared normally.
     }
 }

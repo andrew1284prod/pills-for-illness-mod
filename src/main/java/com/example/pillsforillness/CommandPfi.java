@@ -76,6 +76,7 @@ public class CommandPfi extends CommandBase {
             case "reset":
                 timer.setTimer(0);
                 timer.setLastPillTime(0);
+                timer.clearMsgSent();
                 sender.sendMessage(new TextComponentTranslation("commands.pfi.reset.success"));
                 break;
 

@@ -1,0 +1,22 @@
+СТАТУС: ОСТАВИТЬ — клиент (runClient) в этой сессии не смоук-тестировался, только dedicated server; дев-окружение FG даёт известный NPE в NetworkRegistry даже на чистом MDK.
+
+2026-12-08 — Dedicated server крашился на загрузке мира: EventHandler.onWorldLoad тянул клиентский WorldCreationGuiHandler (@SideOnly CLIENT), SideTransformer кидал RuntimeException.
+- EventHandler.java:50 — WorldCreationGuiHandler.pendingSystemEnabled из общего кода.
+- Починили: поле переехало в PfiWorldData.pendingSystemEnabled (PfiWorldData.java:9), GUI пишет туда же (WorldCreationGuiHandler.java:45,52), EventHandler читает оттуда.
+- Проверено: настоящий Forge 1.12.2 сервер с jar 1.4 доходит до Done и чисто стопается.
+
+2026-12-08 — Сообщения стадий вируса повторялись после рестарта мира и не слались после /pfi reset.
+- PlayerTimer.java:14 — msgSent[] не сохранялся; PlayerTimerStorage.java:12-14 писал только timer/lastPillTime/permaDead.
+- Починили: msgSent персистится битмаской в PlayerTimerStorage, копируется при clone (EventHandler.java:327), сбрасывается в /pfi reset (CommandPfi.java:79).
+- Не проверено в игре (только сборка + сервер без игрока).
+
+2026-12-08 — Эффект передозировки нельзя было снять/он не истекал по таймеру.
+- ModPotions.java:16 — allowOverdoseRemoval нигде не выставлялся в true; PotionEventHandler.java:19 отменял любое снятие OVERDOSE.
+- Починили: отмена снятия оставлена только для VIRUS, OVERDOSE истекает/снимается как обычный эффект.
+- Не проверено в игре с игроком.
+
+2026-12-08 — ./gradlew build падал сразу: gradle.properties:1 указывал на /home/Andrew/... (большая буква, несуществующий путь).
+- Файл удалён из репо (машинно-специфичный org.gradle.java.home). Заодно: build.gradle версия/группа/имя jar приведены к 1.4/pills_for_illness, добавлен отсутствовавший META-INF/accesstransformer.cfg, удалены script.py/script_backup.py/merged_output.txt из сорсов.
+- Проверено: ./gradlew build на Java 8 (Temurin 8.0.514) — BUILD SUCCESSFUL, build/libs/pills_for_illness-1.4.jar.
+
+2026-12-08 — Известная внешняя проблема: ./gradlew runServer в дев-окружении падает с NPE в NetworkRegistry.newChannel:207 (FMLContainer.modConstruction) ещё до загрузки мода. Воспроизводится на чистом Forge MDK (ForgeGradle#748/#750), к коду мода не относится; прод-jar на реальном сервере работает.

@@ -13,7 +13,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 @Mod.EventBusSubscriber(modid = PillsForIllnessMod.MODID, value = Side.CLIENT)
 public class WorldCreationGuiHandler {
     private static final int BUTTON_ID = 99281;
-    public static boolean pendingSystemEnabled = true;
 
     @SubscribeEvent
     public static void onInitGui(GuiScreenEvent.InitGuiEvent.Post event) {
@@ -43,13 +42,13 @@ public class WorldCreationGuiHandler {
     @SubscribeEvent
     public static void onActionPerformed(GuiScreenEvent.ActionPerformedEvent.Post event) {
         if (event.getGui() instanceof GuiCreateWorld && event.getButton().id == BUTTON_ID) {
-            pendingSystemEnabled = !pendingSystemEnabled;
+            PfiWorldData.pendingSystemEnabled = !PfiWorldData.pendingSystemEnabled;
             event.getButton().displayString = getButtonText();
         }
     }
 
     private static String getButtonText() {
-        String status = pendingSystemEnabled
+        String status = PfiWorldData.pendingSystemEnabled
             ? I18n.format("gui.pills_for_illness.enabled")
             : I18n.format("gui.pills_for_illness.disabled");
         return I18n.format("gui.pills_for_illness.toggle_button", status);

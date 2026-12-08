@@ -21,6 +21,25 @@ public class PlayerTimer implements IPlayerTimer {
     @Override public void setPermaDead(boolean dead) { this.permaDead = dead; }
 
     @Override
+    public boolean isMsgSent(int stage) {
+        return stage >= 0 && stage < msgSent.length && msgSent[stage];
+    }
+
+    @Override
+    public void setMsgSent(int stage, boolean sent) {
+        if (stage >= 0 && stage < msgSent.length) {
+            msgSent[stage] = sent;
+        }
+    }
+
+    @Override
+    public void clearMsgSent() {
+        for (int i = 0; i < msgSent.length; i++) {
+            msgSent[i] = false;
+        }
+    }
+
+    @Override
     public void tick(World world, EntityPlayer player) {
         if (world.isRemote || !PfiWorldData.get(world).isSystemEnabled()) return;
         timer++;

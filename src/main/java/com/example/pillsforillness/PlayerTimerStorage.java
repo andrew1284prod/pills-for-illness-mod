@@ -12,6 +12,13 @@ public class PlayerTimerStorage implements Capability.IStorage<IPlayerTimer> {
         tag.setLong("timer", instance.getTimer());
         tag.setLong("lastPillTime", instance.getLastPillTime());
         tag.setBoolean("permaDead", instance.isPermaDead());
+        int msgSentMask = 0;
+        for (int i = 0; i < 6; i++) {
+            if (instance.isMsgSent(i)) {
+                msgSentMask |= (1 << i);
+            }
+        }
+        tag.setInteger("msgSent", msgSentMask);
         return tag;
     }
 
@@ -21,5 +28,10 @@ public class PlayerTimerStorage implements Capability.IStorage<IPlayerTimer> {
         instance.setTimer(tag.getLong("timer"));
         instance.setLastPillTime(tag.getLong("lastPillTime"));
         instance.setPermaDead(tag.getBoolean("permaDead"));
+        int msgSentMask = tag.getInteger("msgSent");
+        instance.clearMsgSent();
+        for (int i = 0; i < 6; i++) {
+            instance.setMsgSent(i, (msgSentMask & (1 << i)) != 0);
+        }
     }
 }

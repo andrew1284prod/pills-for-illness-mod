@@ -6,6 +6,9 @@ import net.minecraft.world.storage.MapStorage;
 import net.minecraft.world.storage.WorldSavedData;
 
 public class PfiWorldData extends WorldSavedData {
+    // Set by the client-side world creation GUI, read on the server thread.
+    public static boolean pendingSystemEnabled = true;
+
     private static final String DATA_NAME = PillsForIllnessMod.MODID + "_world_data";
 
     private boolean systemEnabled = true;
